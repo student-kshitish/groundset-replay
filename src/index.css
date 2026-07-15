@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+/* GroundSet — restrained enterprise ledger theme.
+   Cool paper-white, ink-navy, one green (PASS), one red (FAIL), mono values.
+   No gradients, no glass, no emoji. */
+@theme {
+  --color-paper: #f3f4f2;
+  --color-paper-2: #fbfbf9;
+  --color-ink: #10203a;
+  --color-ink-soft: #46546b;
+  --color-ink-faint: #7a8697;
+  --color-line: #d7dae0;
+  --color-line-strong: #b9bfc9;
+  --color-pass: #1f7a4d;
+  --color-pass-bg: #e4f1e9;
+  --color-fail: #b3261e;
+  --color-fail-bg: #f6e3e1;
+  --color-accent: #24466e;
+
+  --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+}
+
+#root {
+  width: 100%;
+  margin: 0;
+  text-align: left;
+}
+
+/* Focus ring — keyboard first, restrained. */
+:where(button, [tabindex], input, a):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Anchor-scroll offset so footer links land below the sticky header. */
+[id] {
+  scroll-margin-top: 84px;
+}
+
+::selection {
+  background: #cdd9e8;
+}
